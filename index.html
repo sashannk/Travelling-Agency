@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GlobeQuest — Travel Agency Landing</title>
+  <meta name="description" content="GlobeQuest — premium travel landing page (HTML + CSS)." />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#4f46e5; /* royal indigo */
+      --dark:#0f1724;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.06);
+      --maxw:1200px;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(135deg,#e0e7ff,#eef2ff);color:var(--dark);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* NAVBAR */
+    header{position:sticky;top:0;background:rgba(255,255,255,0.7);backdrop-filter:blur(6px);z-index:40;border-bottom:1px solid rgba(15,23,36,0.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:800;color:var(--dark)}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#a78bfa);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav li{font-weight:600;color:var(--dark)}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;box-shadow:0 10px 30px rgba(79,70,229,0.12);border:0;cursor:pointer}
+    .ghost{background:transparent;border:1px solid rgba(15,23,36,0.06);padding:9px 12px;border-radius:8px;cursor:pointer}
+    .menu-btn{display:none;border:0;background:none;font-weight:700;cursor:pointer}
+
+    /* HERO */
+    .hero{min-height:74vh;display:grid;align-items:center;padding:64px 0}
+    .hero-inner{display:flex;gap:40px;align-items:center;justify-content:space-between}
+    .hero-left{max-width:640px}
+    .eyebrow{color:var(--muted);font-weight:700;margin-bottom:12px;letter-spacing:0.6px}
+    h1{font-size:clamp(28px,4.4vw,48px);margin:0 0 18px;line-height:1.02}
+    p.lead{color:var(--muted);line-height:1.6;margin:0 0 22px}
+    .search-card{display:flex;gap:8px;background:white;padding:12px;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,36,0.06);align-items:center}
+    .search-card input{border:0;outline:0;font-size:15px;padding:10px;width:100%}
+    .hero-right{display:flex;justify-content:center;align-items:center}
+    .hero-image{width:520px;height:360px;border-radius:18px;overflow:hidden;box-shadow:0 28px 60px rgba(15,23,36,0.12);transform:translateZ(0)}
+    .hero-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+    .hero-image:hover img{transform:scale(1.03)}
+
+    /* SECTIONS */
+    section{padding:56px 0}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+    .section-title h2{margin:0}
+    .section-sub{color:var(--muted)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:14px;box-shadow:0 12px 30px rgba(15,23,36,0.06);overflow:hidden}
+    .card img{width:100%;border-radius:10px;height:180px;object-fit:cover}
+    .card h3{margin:12px 0 6px;font-size:18px}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* PACKAGES */
+    .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .package-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);border:1px solid rgba(15,23,36,0.04)}
+    .price{font-weight:800;color:var(--accent);font-size:18px}
+    .package-card button{margin-top:12px}
+
+    /* HOW IT WORKS */
+    .steps{display:flex;gap:18px}
+    .step{flex:1;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.95));padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(15,23,36,0.04)}
+    .step .num{font-size:20px;font-weight:800;color:var(--accent);background:rgba(79,70,229,0.08);padding:8px 12px;border-radius:10px;display:inline-block}
+
+    /* TESTIMONIALS */
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .testimonial{padding:18px;border-radius:12px;background:var(--card)}
+    .avatar{width:56px;height:56px;border-radius:999px;overflow:hidden;flex-shrink:0}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+
+    /* STATS */
+    .stats{display:flex;gap:18px;justify-content:space-between}
+    .stat{flex:1;background:linear-gradient(180deg,white, #fbfdff);padding:18px;border-radius:12px;text-align:center}
+    .stat .big{font-weight:800;font-size:22px}
+
+    /* NEWSLETTER */
+    .newsletter{display:flex;gap:12px;align-items:center}
+    .newsletter input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(15,23,36,0.06)}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px}
+    .map-mock{height:100%;background-position:center;background-size:cover;border-radius:12px;min-height:320px}
+
+    footer{padding:36px 0;background:transparent;border-top:1px solid rgba(15,23,36,0.04)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .grid-3,.packages,.test-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .hero-inner{flex-direction:column-reverse;gap:28px}
+      .hero-image{width:100%;height:300px}
+      .menu-btn{display:block}
+      nav ul{display:none;position:absolute;right:20px;top:72px;background:white;padding:12px;border-radius:10px;box-shadow:0 12px 36px rgba(15,23,36,0.12)}
+      nav ul.show{display:flex;flex-direction:column;gap:10px}
+    }
+    @media (max-width:640px){
+      .grid-3,.packages,.test-grid{grid-template-columns:1fr}
+      .hero{padding:30px 0}
+      .stat{padding:14px}
+    }
+
+    /* minor helpers */
+    .muted-cta{color:var(--muted);font-weight:600}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">G</div>
+        <div>
+          <div style="font-weight:800">GlobeQuest</div>
+          <div class="small">Curated travel, effortless trips</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navList">Menu</button>
+        <ul id="navList" role="menubar">
+          <li role="none"><a role="menuitem" href="#destinations">Destinations</a></li>
+          <li role="none"><a role="menuitem" href="#packages">Packages</a></li>
+          <li role="none"><a role="menuitem" href="#how">How it works</a></li>
+          <li role="none"><a role="menuitem" href="#blog">Blog</a></li>
+          <li role="none"><a role="menuitem" href="#contact" class="cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div class="eyebrow">Explore the world with confidence</div>
+          <h1 id="hero-heading">Hand-picked trips, local experts, unforgettable moments.</h1>
+          <p class="lead">Flexible itineraries for solo travelers, couples, and families — secure booking, 24/7 support and local guides.</p>
+
+          <div class="search-card" role="search" aria-label="Search trips">
+            <input placeholder="Where would you like to go? e.g. Bali, Paris" aria-label="Search destination" />
+            <button class="cta" aria-label="Search">Search</button>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+            <small class="muted">Popular:</small>
+            <div class="muted">Bali · Santorini · Kyoto · Morocco</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-image" aria-hidden="true">
+            <!-- High-aesthetic hero image -->
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="mountain panorama" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section id="destinations" aria-labelledby="destinations-heading">
+      <div class="section-title">
+        <h2 id="destinations-heading">Popular Destinations</h2>
+        <small class="section-sub">Hand-picked escapes to inspire your next trip</small>
+      </div>
+
+      <div class="grid-3">
+        <article class="card" aria-label="Maldives package">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Maldives overwater villas" />
+          <h3>Maldives — Overwater Paradise</h3>
+          <p class="muted">7 days · Beachfront bungalows · Snorkeling</p>
+        </article>
+
+        <article class="card" aria-label="Santorini package">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Santorini white cliffs" />
+          <h3>Santorini — Sunset & Wine</h3>
+          <p class="muted">5 days · Cliffside hotels · Wine tours</p>
+        </article>
+
+        <article class="card" aria-label="Kyoto package">
+          <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="Kyoto temples" />
+          <h3>Kyoto — Temples & Tradition</h3>
+          <p class="muted">6 days · Tea ceremonies · Cultural guides</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Packages -->
+    <section id="packages" aria-labelledby="packages-heading">
+      <div class="section-title">
+        <h2 id="packages-heading">Tour Packages</h2>
+        <small class="section-sub">Flexible itineraries and transparent pricing</small>
+      </div>
+
+      <div class="packages">
+        <div class="package-card">
+          <h3>Explorer — 7 days</h3>
+          <p class="muted">Guided group tour covering highlights.</p>
+          <div style="margin-top:12px" class="price">₹49,999</div>
+          <div style="margin-top:12px"><button class="cta">Book now</button></div>
+        </div>
+
+        <div class="package-card">
+          <h3>Couple's Retreat — 5 days</h3>
+          <p class="muted">Romantic stays and private experiences.</p>
+          <div style="margin-top:12px" class="price">₹67,999</div>
+          <div style="margin-top:12px"><button class="cta">Book now</button></div>
+        </div>
+
+        <div class="package-card">
+          <h3>Family Fun — 9 days</h3>
+          <p class="muted">Kid-friendly activities and transfers included.</p>
+          <div style="margin-top:12px" class="price">₹89,999</div>
+          <div style="margin-top:12px"><button class="cta">Book now</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" aria-labelledby="how-heading">
+      <div class="section-title">
+        <h2 id="how-heading">How it works</h2>
+        <small class="section-sub">Three easy steps to book your adventure</small>
+      </div>
+
+      <div class="steps" role="list">
+        <div class="step" role="listitem">
+          <div class="num">1</div>
+          <h3>Choose a package</h3>
+          <p class="muted">Pick an itinerary that fits your travel style.</p>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="num">2</div>
+          <h3>Customize & Pay</h3>
+          <p class="muted">Add requests, pick dates, and make a secure payment.</p>
+        </div>
+
+        <div class="step" role="listitem">
+          <div class="num">3</div>
+          <h3>Travel & Enjoy</h3>
+          <p class="muted">We handle logistics while you make memories.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="section-title">
+        <h2 id="testimonials-heading">Traveler Testimonials</h2>
+        <small class="section-sub">Real reviews from recent travelers</small>
+      </div>
+
+      <div class="test-grid">
+        <div class="testimonial card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Priya avatar" /></div>
+            <div>
+              <strong>Priya R.</strong>
+              <div class="muted">Bengaluru, India</div>
+            </div>
+          </div>
+          <p style="margin-top:12px" class="muted">Amazing planning and support. The Maldives trip exceeded expectations!</p>
+        </div>
+
+        <div class="testimonial card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun avatar" /></div>
+            <div>
+              <strong>Arjun M.</strong>
+              <div class="muted">Mumbai, India</div>
+            </div>
+          </div>
+          <p style="margin-top:12px" class="muted">Well-organized and the guide was top-notch. Highly recommended.</p>
+        </div>
+
+        <div class="testimonial card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar"><img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sana avatar" /></div>
+            <div>
+              <strong>Sana K.</strong>
+              <div class="muted">Delhi, India</div>
+            </div>
+          </div>
+          <p style="margin-top:12px" class="muted">Loved the local experiences and food tour. Will book again!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" aria-labelledby="blog-heading">
+      <div class="section-title">
+        <h2 id="blog-heading">From our Blog</h2>
+        <small class="section-sub">Travel tips, packing guides, and destination features</small>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="packing hacks" />
+          <h3>Packing Hacks for Long Trips</h3>
+          <p class="muted">Save space and travel light with these pro tips.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="street food" />
+          <h3>Best Street Foods Around the World</h3>
+          <p class="muted">A tasty tour of must-try dishes and where to find them.</p>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=" alt="sustainable travel" />
+          <h3>How to Travel Sustainably</h3>
+          <p class="muted">Make a positive impact on the places you visit.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section id="stats" aria-labelledby="stats-heading">
+      <div class="section-title">
+        <h2 id="stats-heading">Our Impact</h2>
+        <small class="section-sub">Numbers that tell our story</small>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="big">120+</div>
+          <div class="muted">Cities served</div>
+        </div>
+        <div class="stat">
+          <div class="big">3,500+</div>
+          <div class="muted">Happy travelers</div>
+        </div>
+        <div class="stat">
+          <div class="big">8 yrs</div>
+          <div class="muted">Experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="section-title">
+        <h2 id="newsletter-heading">Join the newsletter</h2>
+        <small class="section-sub">Deals & travel inspiration, once a week</small>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="newsletter">
+          <input type="email" placeholder="Your email address" aria-label="Email for newsletter" />
+          <button class="cta">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-title">
+        <h2 id="contact-heading">Contact Us</h2>
+        <small class="section-sub">Questions? Let's talk.</small>
+      </div>
+
+      <div class="contact-grid">
+        <form class="card" style="display:flex;flex-direction:column;gap:12px" aria-label="Contact form">
+          <input placeholder="Name" aria-label="Your name" required />
+          <input type="email" placeholder="Email" aria-label="Your email" required />
+          <input placeholder="Subject" aria-label="Subject" />
+          <textarea placeholder="Message" rows="6" aria-label="Message"></textarea>
+          <div style="display:flex;justify-content:flex-end"><button class="cta">Send message</button></div>
+        </form>
+
+        <div class="map-mock" aria-hidden="true" style="background-image:url('https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=');"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo" aria-hidden="true">G</div>
+        <div>
+          <strong>GlobeQuest</strong>
+          <div class="muted">© 2025 GlobeQuest Travel</div>
+        </div>
+      </div>
+      <div class="muted">Designed with care · <a href="#" class="muted-cta">Terms</a> · <a href="#" class="muted-cta">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navList = document.getElementById('navList');
+    menuBtn.addEventListener('click', () => {
+      const showing = navList.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', showing ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
+
